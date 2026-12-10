@@ -3,6 +3,7 @@ using namespace std;
 #include <vector>
 #include <limits>
 #include <iomanip>
+
 void mostrarTablaRetiros(double dinero) {
     cout << "\n--- Tabla de Retiros Rapidos ---" << endl;
     for (int monto = 500; monto <= 3000; monto += 500) {
@@ -58,35 +59,36 @@ void retirarDinero(int retiro, double& dinero, vector<double>& transacciones) {
         transacciones.push_back(-retiro);
     }
 }
+bool validarPIN() {
+    int pswd;
+    cout << "Ingrese su contraseña: ";
+    pswd = leerEntero();
+
+    if (pswd != 1234) {
+        for (int i = 0; i < 2; i++) {
+            cout << "Contraseña incorrecta. Intente nuevamente: ";
+            cout << "Intento " << (2 - i) << " de 3." << endl;
+            cout << "Ingrese su contraseña: ";
+            pswd = leerEntero();
+            if (pswd == 1234) {
+                return true;
+            }
+        }
+        cout << "Se ha excedido el número de intentos, tarjeta bloqueada. Saliendo..." << endl;
+        return false;
+    }
+    return true;
+}
 
 int main() {
     cout << fixed << setprecision(2);
+    if (!validarPIN()) {
+        return 0;
+    }
 vector<double> transacciones; 
 double dinero =5000;
 int opcion;
-int PSWD=1234;
-int intentos = 0;
-int elec_retiro;
-while (PSWD== 1234) {
-    cout << "Ingrese su contraseña: ";
-    PSWD = leerEntero();
-    
-     if (PSWD != 1234) {
-                for (int i = 0; i < 2; i++) {
-                    cout << "Contraseña incorrecta. Intente nuevamente: ";
-                    cout << "Intento " << (2 - i) << " de 3." << endl;
-                    cout << "Ingrese su contraseña: ";
-                    PSWD = leerEntero();
-                    if (PSWD == 1234) {
-                        break; 
-                    }
-                    if (i == 1){
-                        cout << "Se ha excedido el número de intentos, tarjeta bloqueada. Saliendo..." << endl;
-                        return 0; 
-                    }
-                }
-            }
-    
+
 
  
 
@@ -110,14 +112,10 @@ if (opcion < 1 || opcion > 6) {
 switch (opcion){
     
    case 1: {
-                double retiro = 0;
-                cout << "Ingrese la cantidad a retirar (multiplo de 100): ";
-                retiro = leerDouble();
-               
-                if (elec_retiro >= 1 && elec_retiro <= 7) {
-                    retirarDinero(retiro, dinero, transacciones);
-                }
-                break;
+             cout << "Ingrese la cantidad a retirar (multiplo de 100): ";
+        double retiro = leerDouble();
+        retirarDinero(retiro, dinero, transacciones);
+        break;
             }
     
     case 2: {
@@ -156,6 +154,5 @@ switch (opcion){
     }
 }
 
-}
 }
 }
